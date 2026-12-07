@@ -24,9 +24,7 @@ Shader "Custom/EdgeDetectionShader"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl"
 
-            CBUFFER_START(UnityPerMaterial)
-                int resolution;
-            CBUFFER_END
+            int resolution;
 
             half4 frag(Varyings IN) : SV_Target
             {
@@ -37,14 +35,14 @@ Shader "Custom/EdgeDetectionShader"
                 );
                 float t = round(color.r * resolution) / resolution;
                 float red = lerp(0, 1, t);
-                
+
                 t = round(color.g * resolution) / resolution;
                 float green = lerp(0, 1, t);
-                
+
                 t = round(color.b * resolution) / resolution;
                 float blue = lerp(0, 1, t);
-                
-                return half4(red,green,blue,color.a);
+
+                return half4(red, green, blue, color.a);
             }
             ENDHLSL
         }

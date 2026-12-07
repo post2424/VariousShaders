@@ -1,7 +1,14 @@
 Shader "Custom/ColorCorrectionShader"
 {
+    Properties
+    {
+        hue("Hue", Range(0,1)) = 0.5
+        saturation("Saturation", Range(0,1)) = 0.5
+        value("Value", Range(0,1)) = 0.5
+    }
     SubShader
     {
+
         Tags
         {
             "RenderPipeline" = "UniversalPipeline"

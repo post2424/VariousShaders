@@ -1083,8 +1083,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GlobalVariables
   container: {fileID: 1698431256}
   scanner: {fileID: 363491427}
-  camLidar: {fileID: 899885932}
-  camEffects: {fileID: 2102324176}
+  camLidar: {fileID: 899885930}
+  camEffects: {fileID: 2102324175}
   options: {fileID: 11400000, guid: cc17eba2b4df79d9789dc105e78b4ef1, type: 2}
 --- !u!1 &1006788316 stripped
 GameObject:

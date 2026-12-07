@@ -47,8 +47,8 @@ public class GlobalVariables : MonoBehaviour
 
     public GameObject container;
     public Scanner scanner;
-    public Camera camLidar;
-    public Camera camEffects;
+    public GameObject camLidar;
+    public GameObject camEffects;
     public InputSystem_Actions Input { get; private set; }
     public Options options;
 }

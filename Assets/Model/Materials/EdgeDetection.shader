@@ -26,11 +26,9 @@ Shader "Custom/EdgeDetectionShader"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl"
 
-            CBUFFER_START(UnityPerMaterial)
-                half4 outline_color;
-                float threshold;
-                int thickness;
-            CBUFFER_END
+            half4 outline_color;
+            float threshold;
+            int thickness;
 
             half4 frag(Varyings IN) : SV_Target
             {
@@ -46,9 +44,7 @@ Shader "Custom/EdgeDetectionShader"
                     sampler_LinearClamp,
                     texcoord_left
                 );
-                color = normalize(color);
-                color_left = normalize(color_left);
-                if (dot(color, color_left) > threshold) return color;
+                if (dot(normalize(color), normalize(color_left)) > threshold) return color;
                 return outline_color;
             }
             ENDHLSL

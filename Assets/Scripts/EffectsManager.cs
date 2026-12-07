@@ -4,8 +4,8 @@ using UnityEngine.InputSystem;
 
 public class EffectsManager
 {
-    readonly Camera _camLidar;
-    readonly Camera _camEffects;
+    readonly GameObject _camLidar;
+    readonly GameObject _camEffects;
     readonly Scanner _scanner;
     readonly GameObject _container;
 
@@ -41,8 +41,8 @@ public class EffectsManager
         _scanner.enabled = true;
         _container.SetActive(true);
 
-        _camLidar.enabled = true;
-        _camEffects.enabled = false;
+        _camLidar.SetActive(true);
+        _camEffects.SetActive(false);
     }
 
     void DisableScanner()
@@ -50,7 +50,7 @@ public class EffectsManager
         _scanner.enabled = false;
         _container.SetActive(false);
 
-        _camLidar.enabled = false;
-        _camEffects.enabled = true;
+        _camLidar.SetActive(false);
+        _camEffects.SetActive(true);
     }
 }
