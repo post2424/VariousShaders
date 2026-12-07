@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using Data;
 using Data.config;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -11,13 +12,14 @@ public class GlobalVariables : MonoBehaviour
     void Awake()
     {
         if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
             return;
-        }
+
         Instance = this;
+
         Input = new InputSystem_Actions();
         Input.Enable();
+        
+        _effectsManager = new EffectsManager();
         DontDestroyOnLoad(gameObject);
     }
     #endregion
@@ -25,6 +27,8 @@ public class GlobalVariables : MonoBehaviour
     {
         Input.Disable();
     }
+    
+    EffectsManager _effectsManager;
 
     // seda hoian siin, sest seda võib vaja minna mitmes erinevas klassis tulevikus
     bool _scannerEnabled;

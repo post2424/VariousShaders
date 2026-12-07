@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Data.config
+namespace Data
 {
     [CreateAssetMenu(fileName = "Options", menuName = "config/Options", order = 0)]
     public class Options : ScriptableObject

@@ -10,7 +10,6 @@ namespace Player{
     {
         [SerializeField] public PlayerData data;
         public Action<PlayerState> StateChanged;
-        EffectsManager _effectsManager;
         
         void Awake()
         {
@@ -18,7 +17,6 @@ namespace Player{
             _firstPersonController = new FirstPerson(transform);
             _grounded = new Grounded(transform,data);
             _swimming = new Swimming(transform,data);
-            _effectsManager = new EffectsManager();
 
         }
         void OnEnable()

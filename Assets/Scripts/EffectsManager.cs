@@ -1,3 +1,4 @@
+using Data;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,9 +14,9 @@ public class EffectsManager
         GlobalVariables gv = GlobalVariables.Instance;
         _camLidar = gv.camLidar;
         _camEffects = gv.camEffects;
-        
         _scanner = gv.scanner;
         _container = gv.container;
+
         gv.OnScannerChanged += ScannerChangeHandle;
         //jump is space
         gv.Input.Player.Jump.Enable();
@@ -39,7 +40,7 @@ public class EffectsManager
     {
         _scanner.enabled = true;
         _container.SetActive(true);
-        
+
         _camLidar.enabled = true;
         _camEffects.enabled = false;
     }
@@ -48,7 +49,7 @@ public class EffectsManager
     {
         _scanner.enabled = false;
         _container.SetActive(false);
-        
+
         _camLidar.enabled = false;
         _camEffects.enabled = true;
     }

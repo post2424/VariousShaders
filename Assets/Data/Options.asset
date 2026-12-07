@@ -14,3 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Data.config.Options
   sensitivity: 0.5
   renderDistance: 0
+  edgeDetectionMaterial: {fileID: 2100000, guid: 7151f6f3e73ca32cdb90ec5db13df079, type: 2}
+  edgeDetectionThreshold: 0.9828
+  edgeDetectionColor: {r: 0.6792453, g: 0.24029905, b: 0.24029905, a: 0}
+  colorCorrectionMaterial: {fileID: 2100000, guid: 21487ca23afac047bbe4e3607af1d347, type: 2}
+  hue: 0
+  saturation: {r: 0, g: 0, b: 0, a: 0}
+  value: 0
+  subpixelColorResolution: 0
+  steps: 0
