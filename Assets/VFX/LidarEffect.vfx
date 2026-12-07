@@ -16,7 +16,7 @@ MonoBehaviour:
   m_Parent: {fileID: 114350483966674976}
   m_Children:
   - {fileID: 8926484042661614995}
-  m_UIPosition: {x: 695, y: 124}
+  m_UIPosition: {x: 695, y: 364}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:
@@ -158,8 +158,8 @@ MonoBehaviour:
       serializedVersion: 2
       x: 670
       y: -840
-      width: 478
-      height: 1286
+      width: 493
+      height: 1335
     contents:
     - model: {fileID: 8926484042661614976}
       id: 0
@@ -179,8 +179,8 @@ MonoBehaviour:
     serializedVersion: 2
     x: -1061
     y: -840
-    width: 2209
-    height: 1335
+    width: 2224
+    height: 1575
 --- !u!114 &114350483966674976
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -481,7 +481,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: 695, y: -33}
+  m_UIPosition: {x: 695, y: 129}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots: []
@@ -584,7 +584,7 @@ MonoBehaviour:
   m_Children:
   - {fileID: 8926484042661614982}
   - {fileID: 8926484042661614989}
-  m_UIPosition: {x: 699, y: -469}
+  m_UIPosition: {x: 714, y: -474}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:

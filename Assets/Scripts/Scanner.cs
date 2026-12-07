@@ -7,27 +7,27 @@ using rand = UnityEngine.Random;
 
 public class Scanner : MonoBehaviour
 {
-    [SerializeField] private LayerMask layerMask;
-    [SerializeField] private PlayerInput playerInput;
-    [SerializeField] private VisualEffect vfxPrefab;
-    [SerializeField] private GameObject vfxContainer;
-    [SerializeField] private Transform castPoint;
-    [SerializeField] private float radius = 10f;
-    [SerializeField] private float maxRadius = 10f;
-    [SerializeField] private float minRadius = 1f;
-    [SerializeField] private int pointsPerScan = 100;
-    [SerializeField] private float range = 10f;
-    [SerializeField] private int resolution = 16000;
+    [SerializeField] LayerMask layerMask;
+    [SerializeField] PlayerInput playerInput;
+    [SerializeField] VisualEffect vfxPrefab;
+    [SerializeField] GameObject vfxContainer;
+    [SerializeField] Transform castPoint;
+    [SerializeField] float radius = 10f;
+    [SerializeField] float maxRadius = 10f;
+    [SerializeField] float minRadius = 1f;
+    [SerializeField] int pointsPerScan = 100;
+    [SerializeField] float range = 10f;
+    [SerializeField] int resolution = 16000;
 
-    private InputAction fire;
-    private InputAction changeRadius;
-    private List<Vector3> positionsList = new();
-    private List<VisualEffect> vfxList = new();
-    private VisualEffect currentVFX;
-    private Texture2D texture;
-    private Color[] positions;
-    private bool createNewVFX;
-    private LineRenderer lineRenderer;
+    InputAction fire;
+    InputAction changeRadius;
+    List<Vector3> positionsList = new();
+    List<VisualEffect> vfxList = new();
+    VisualEffect currentVFX;
+    Texture2D texture;
+    Color[] positions;
+    bool createNewVFX;
+    LineRenderer lineRenderer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -61,7 +61,8 @@ public class Scanner : MonoBehaviour
     {
         if (fire.IsPressed())
         {
-            for (int i = 0; i < pointsPerScan; i++) {
+            for (int i = 0; i < pointsPerScan; i++)
+            {
                 // Generating a random point
                 Vector3 randPoint = Random.insideUnitSphere * radius;
                 randPoint += castPoint.position;
@@ -81,9 +82,9 @@ public class Scanner : MonoBehaviour
                         lineRenderer.enabled = true;
                         lineRenderer.SetPositions(new[]
                         {
-                        transform.position,
-                        hit.point
-                    });
+                            transform.position,
+                            hit.point
+                        });
                     }
                     else
                     {
@@ -93,6 +94,7 @@ public class Scanner : MonoBehaviour
                     }
                 }
             }
+
             ApplyPositions();
         }
         else
@@ -142,6 +144,7 @@ public class Scanner : MonoBehaviour
             {
                 data = new Color(0, 0, 0);
             }
+
             positions[i] = data;
         }
 
@@ -150,6 +153,5 @@ public class Scanner : MonoBehaviour
 
         currentVFX.SetTexture("PosTexture", texture);
         currentVFX.Reinit();
-
     }
 }
