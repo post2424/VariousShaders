@@ -18,7 +18,7 @@ namespace Player.MovementControllers
         public FirstPerson(Transform playerTransform)
         {
             _playerTransform = playerTransform;
-            _camTransform = _playerTransform.GetComponentInChildren<Camera>().transform;
+            _camTransform = _playerTransform.Find("Camera");
             _itemPivotTransform = playerTransform.Find("ItemPivot")?.transform;
             _lookSensitivity = GlobalVariables.Instance.options.sensitivity;
             _look = GlobalVariables.Instance.Input.Player.Look;
