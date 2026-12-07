@@ -67,6 +67,9 @@ ExportedObj/
 *.opendb
 *.VC.db
 
+# Intellij
+.idea
+
 # Unity3D generated meta files
 *.pidb.meta
 *.pdb.meta

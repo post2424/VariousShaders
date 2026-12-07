@@ -1,5 +1,8 @@
+using System;
+using System.ComponentModel;
 using Data.config;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class GlobalVariables : MonoBehaviour
 {
@@ -23,6 +26,25 @@ public class GlobalVariables : MonoBehaviour
         Input.Disable();
     }
 
+    // seda hoian siin, sest seda võib vaja minna mitmes erinevas klassis tulevikus
+    bool _scannerEnabled;
+
+    public bool ScannerEnabled
+    {
+        get => _scannerEnabled;
+        set
+        {
+            _scannerEnabled = value;
+            OnScannerChanged?.Invoke(value);
+        }
+    }
+
+    public event Action<bool> OnScannerChanged;
+
+    public GameObject container;
+    public Scanner scanner;
+    public Camera camLidar;
+    public Camera camEffects;
     public InputSystem_Actions Input { get; private set; }
     public Options options;
 }
