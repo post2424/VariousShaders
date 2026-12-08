@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.VFX;
 using rand = UnityEngine.Random;
+using Unity.Collections;
 
 public class Scanner : MonoBehaviour
 {
@@ -17,17 +18,18 @@ public class Scanner : MonoBehaviour
     [SerializeField] float minRadius = 1f;
     [SerializeField] int pointsPerScan = 100;
     [SerializeField] float range = 10f;
-    [SerializeField] int resolution = 16000;
+    [SerializeField] int resolution = 256;          // Capacity VFX Graphis >= resolution * resolution
+    [SerializeField] float uploadInterval = 0.1f;   // kui tihti punktid GPU-sse lähevad
 
     InputAction fire;
     InputAction changeRadius;
-    List<Vector3> positionsList = new();
-    List<VisualEffect> vfxList = new();
+    readonly List<VisualEffect> vfxList = new();
     VisualEffect currentVFX;
     Texture2D texture;
-    Color[] positions;
-    bool createNewVFX;
     LineRenderer lineRenderer;
+    int count;
+    bool dirty;
+    float nextUpload;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,17 +37,17 @@ public class Scanner : MonoBehaviour
         fire = playerInput.actions["Fire"];
         changeRadius = playerInput.actions["Scroll"];
         lineRenderer = GetComponent<LineRenderer>();
+        lineRenderer.positionCount = 2;
         lineRenderer.enabled = false;
-        createNewVFX = true;
         CreateNewVFX();
-        ApplyPositions();
     }
 
     // Update is called once per frame
-    void FixedUpdate()
+    void Update()
     {
-        Scan();
         ChangeRadius();
+        Scan();
+        UploadIfNeeded();
     }
 
     void ChangeRadius()
@@ -59,99 +61,95 @@ public class Scanner : MonoBehaviour
 
     void Scan()
     {
-        if (fire.IsPressed())
-        {
-            for (int i = 0; i < pointsPerScan; i++)
-            {
-                // Generating a random point
-                Vector3 randPoint = Random.insideUnitSphere * radius;
-                randPoint += castPoint.position;
-
-                // Calculate direction
-                Vector3 direction = (randPoint - transform.position).normalized;
-
-                // Raycasting
-                if (Physics.Raycast(transform.position, direction, out RaycastHit hit, range, layerMask))
-                {
-                    Debug.DrawRay(transform.position, direction * hit.distance, Color.green);
-
-                    // add particle only when the limit is not reached
-                    if (positionsList.Count < resolution * resolution)
-                    {
-                        positionsList.Add(hit.point);
-                        lineRenderer.enabled = true;
-                        lineRenderer.SetPositions(new[]
-                        {
-                            transform.position,
-                            hit.point
-                        });
-                    }
-                    else
-                    {
-                        createNewVFX = true;
-                        CreateNewVFX();
-                        break;
-                    }
-                }
-            }
-
-            ApplyPositions();
-        }
-        else
+        if (!fire.IsPressed())
         {
             lineRenderer.enabled = false;
+            return;
         }
+
+        int capacity = resolution * resolution;
+        Vector3 origin = transform.position;
+        Vector3 lastHit = origin;
+        bool anyHit = false;
+
+        NativeArray<Color> raw = texture.GetRawTextureData<Color>();
+        Vector3 vfxPos = currentVFX.transform.position;
+
+
+        for (int i = 0; i < pointsPerScan; i++)
+            {
+                // Generating a random point
+                Vector3 randPoint = Random.insideUnitSphere * radius + castPoint.position;
+
+                // Calculate direction
+                Vector3 direction = (randPoint - origin).normalized;
+
+            // Raycasting
+            if (!Physics.Raycast(origin, direction, out RaycastHit hit, range, layerMask))
+                continue;
+
+            Debug.DrawRay(transform.position, direction * hit.distance, Color.green);
+
+            // add particle only when the limit is not reached
+            if (count >= capacity)
+            {
+                UploadNow();
+                CreateNewVFX();
+                raw = texture.GetRawTextureData<Color>();
+                vfxPos = currentVFX.transform.position;
+            }
+
+            Vector3 rel = hit.point - vfxPos;
+            raw[count++] = new Color(rel.x, rel.y, rel.z, 1f);
+            lastHit = hit.point;
+            anyHit = true;
+            dirty = true;
+        }
+
+        if (anyHit)
+        {
+            lineRenderer.enabled = true;
+            lineRenderer.SetPosition(0, origin);
+            lineRenderer.SetPosition(1, lastHit);
+        }
+    }
+
+    void UploadIfNeeded()
+    {
+        if (dirty && Time.time >= nextUpload)
+            UploadNow();
+    }
+
+    void UploadNow()
+    {
+        texture.Apply(false);
+        currentVFX.SetTexture("PosTexture", texture);
+        if (currentVFX.HasUInt("Count"))
+            currentVFX.SetUInt("Count", (uint)count);
+        currentVFX.Reinit();
+        dirty = false;
+        nextUpload = Time.time + uploadInterval;
     }
 
     void CreateNewVFX()
     {
-        if (createNewVFX == false) return;
-
-        // add old VFX to list
-        vfxList.Add(currentVFX);
+        if (currentVFX != null)
+            // add old VFX to list
+            vfxList.Add(currentVFX);
 
         // creating new VFX
         currentVFX = Instantiate(vfxPrefab, transform.position, Quaternion.identity, vfxContainer.transform);
         currentVFX.SetUInt("Resolution", (uint)resolution);
 
         // texture
-        texture = new Texture2D(resolution, resolution, TextureFormat.RGBAFloat, false);
-
-        // color array for positions
-        positions = new Color[resolution * resolution];
-
-        positionsList.Clear();
-
-        createNewVFX = false;
-    }
-
-    void ApplyPositions()
-    {
-        Vector3[] pos = positionsList.ToArray();
-
-        Vector3 vfxPos = currentVFX.transform.position;
-        Vector3 transformPos = transform.position;
-
-        for (int i = 0; i < texture.width * texture.height; i++)
+        texture = new Texture2D(resolution, resolution, TextureFormat.RGBAFloat, false)
         {
-            Color data;
+            filterMode = FilterMode.Point,
+            wrapMode = TextureWrapMode.Clamp
+        };
 
-            if (i < pos.Length - 1)
-            {
-                data = new Color(pos[i].x - vfxPos.x, pos[i].y - vfxPos.y, pos[i].z - vfxPos.z, 1);
-            }
-            else
-            {
-                data = new Color(0, 0, 0);
-            }
-
-            positions[i] = data;
-        }
-
-        texture.SetPixels(positions);
-        texture.Apply();
-
-        currentVFX.SetTexture("PosTexture", texture);
-        currentVFX.Reinit();
+        count = 0;
+        dirty = true;
+        UploadNow();
     }
 }
