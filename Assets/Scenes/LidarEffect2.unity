@@ -468,7 +468,8 @@ MonoBehaviour:
   minRadius: 1
   pointsPerScan: 30
   range: 10
-  resolution: 1000
+  resolution: 256
+  uploadInterval: 0.1
 --- !u!114 &363491428
 MonoBehaviour:
   m_ObjectHideFlags: 0
