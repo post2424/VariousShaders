@@ -8,27 +8,27 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Body
-    second: {fileID: 2100000, guid: 34022509d718c4885bf3ae3c55a9fa7f, type: 2}
+    second: {fileID: 2100000, guid: 127e8e478371871d3847f994f19da3b6, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Face
-    second: {fileID: 2100000, guid: 39582b1b6430c6424801cb0d3d655bb0, type: 2}
+    second: {fileID: 2100000, guid: 55837a5bfd301a91aa06e212f9f6c791, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Fins
-    second: {fileID: 2100000, guid: 72862c215e10f73a0b59b27cf70969df, type: 2}
+    second: {fileID: 2100000, guid: 6b0135da851d34fce8098d6658516aaf, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Gills
-    second: {fileID: 2100000, guid: aa5f2394f8bc5ff9bab05c4cbd5fed4b, type: 2}
+    second: {fileID: 2100000, guid: 711b7e7b69be80dbc9d9b0a7278493eb, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Mouth
-    second: {fileID: 2100000, guid: bbbfca06593927432b379177de963aff, type: 2}
+    second: {fileID: 2100000, guid: a326bb83ab808a8f78279d60bddbaf17, type: 2}
   materials:
     materialImportMode: 1
     materialName: 0
